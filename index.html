@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolicyCraft - Privacy Policy Generator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    header {
+      text-align: center;
+      padding: 40px 0;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .tagline {
+      color: #64748b;
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+    
+    .app {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+    }
+    
+    .form-panel {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #334155;
+    }
+    
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #64748b;
+      margin-bottom: 15px;
+      margin-top: 20px;
+    }
+    
+    .section-title:first-child {
+      margin-top: 0;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+    
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #38bdf8;
+    }
+    
+    .checkbox-group label {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    
+    .checkbox-hint {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-left: 30px;
+      margin-top: -5px;
+    }
+    
+    .btn {
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      width: 100%;
+      margin-top: 20px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      color: #0f172a;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+    }
+    
+    .preview-panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px;
+      color: #1e293b;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .preview-panel h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    
+    .preview-panel .effective-date {
+      color: #64748b;
+      margin-bottom: 30px;
+      font-size: 0.9rem;
+    }
+    
+    .preview-panel h3 {
+      font-size: 1.1rem;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+    
+    .preview-panel p, .preview-panel ul {
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+    
+    .preview-panel ul {
+      padding-left: 25px;
+    }
+    
+    .preview-panel li {
+      margin-bottom: 8px;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .btn-secondary {
+      background: #334155;
+      color: #e2e8f0;
+      flex: 1;
+    }
+    
+    .btn-secondary:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PolicyCraft</h1>
+      <p class="tagline">Generate a professional privacy policy in seconds</p>
+    </header>
+    
+    <div class="app">
+      <div class="form-panel">
+        <h2 class="section-title">Your Website</h2>
+        
+        <div class="form-group">
+          <label>Website/App Name</label>
+          <input type="text" id="siteName" placeholder="Acme Inc" oninput="generate()">
+        </div>
+        
+        <div class="form-group">
+          <label>Website URL</label>
+          <input type="text" id="siteUrl" placeholder="https://example.com" oninput="generate()">
+        </div>
+        
+        <div class="form-group">
+          <label>Contact Email</label>
+          <input type="email" id="contactEmail" placeholder="privacy@example.com" oninput="generate()">
+        </div>
+        
+        <div class="form-group">
+          <label>Country</label>
+          <select id="country" onchange="generate()">
+            <option value="US">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="EU">European Union</option>
+            <option value="CA">Canada</option>
+            <option value="AU">Australia</option>
+          </select>
+        </div>
+        
+        <h2 class="section-title">Data Collection</h2>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="collectEmail" checked onchange="generate()">
+          <label for="collectEmail">Email addresses</label>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="collectName" checked onchange="generate()">
+          <label for="collectName">Names</label>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="collectPayment" onchange="generate()">
+          <label for="collectPayment">Payment information</label>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="collectLocation" onchange="generate()">
+          <label for="collectLocation">Location data</label>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="collectAnalytics" checked onchange="generate()">
+          <label for="collectAnalytics">Analytics & cookies</label>
+        </div>
+        
+        <h2 class="section-title">Third-Party Services</h2>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="useGoogle" checked onchange="generate()">
+          <label for="useGoogle">Google Analytics</label>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="useStripe" onchange="generate()">
+          <label for="useStripe">Stripe Payments</label>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="useMailchimp" onchange="generate()">
+          <label for="useMailchimp">Email marketing (Mailchimp, etc)</label>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="useSocial" onchange="generate()">
+          <label for="useSocial">Social media integrations</label>
+        </div>
+        
+        <div class="actions">
+          <button class="btn btn-secondary" onclick="copyToClipboard()">Copy Text</button>
+          <button class="btn btn-secondary" onclick="downloadHTML()">Download HTML</button>
+        </div>
+      </div>
+      
+      <div class="preview-panel" id="preview">
+        <!-- Generated policy appears here -->
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function getVal(id) {
+      const el = document.getElementById(id);
+      return el.type === 'checkbox' ? el.checked : el.value;
+    }
+    
+    function generate() {
+      const siteName = getVal('siteName') || '[Your Company]';
+      const siteUrl = getVal('siteUrl') || '[your website]';
+      const contactEmail = getVal('contactEmail') || '[your email]';
+      const country = getVal('country');
+      
+      const collectEmail = getVal('collectEmail');
+      const collectName = getVal('collectName');
+      const collectPayment = getVal('collectPayment');
+      const collectLocation = getVal('collectLocation');
+      const collectAnalytics = getVal('collectAnalytics');
+      
+      const useGoogle = getVal('useGoogle');
+      const useStripe = getVal('useStripe');
+      const useMailchimp = getVal('useMailchimp');
+      const useSocial = getVal('useSocial');
+      
+      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      
+      // Build collected data list
+      let collectedData = [];
+      if (collectName) collectedData.push('Name and contact information');
+      if (collectEmail) collectedData.push('Email address');
+      if (collectPayment) collectedData.push('Payment and billing information');
+      if (collectLocation) collectedData.push('Location data');
+      if (collectAnalytics) collectedData.push('Usage data, cookies, and device information');
+      
+      // Build third party list
+      let thirdParties = [];
+      if (useGoogle) thirdParties.push('<strong>Google Analytics</strong> - for website analytics and performance monitoring');
+      if (useStripe) thirdParties.push('<strong>Stripe</strong> - for secure payment processing');
+      if (useMailchimp) thirdParties.push('<strong>Email service providers</strong> - for sending newsletters and marketing communications');
+      if (useSocial) thirdParties.push('<strong>Social media platforms</strong> - for social sharing and authentication features');
+      
+      // GDPR section for EU
+      let gdprSection = '';
+      if (country === 'EU' || country === 'UK') {
+        gdprSection = `
+          <h3>Your Rights Under GDPR</h3>
+          <p>If you are located in the European Economic Area (EEA) or United Kingdom, you have certain data protection rights:</p>
+          <ul>
+            <li><strong>Access</strong> - You can request copies of your personal data</li>
+            <li><strong>Rectification</strong> - You can request correction of inaccurate data</li>
+            <li><strong>Erasure</strong> - You can request deletion of your personal data</li>
+            <li><strong>Restriction</strong> - You can request restriction of processing</li>
+            <li><strong>Portability</strong> - You can request transfer of your data</li>
+            <li><strong>Objection</strong> - You can object to processing of your data</li>
+          </ul>
+          <p>To exercise these rights, please contact us at ${contactEmail}.</p>
+        `;
+      }
+      
+      // CCPA section for US/CA
+      let ccpaSection = '';
+      if (country === 'US' || country === 'CA') {
+        ccpaSection = `
+          <h3>California Privacy Rights</h3>
+          <p>If you are a California resident, you have the right to:</p>
+          <ul>
+            <li>Know what personal information we collect about you</li>
+            <li>Request deletion of your personal information</li>
+            <li>Opt-out of the sale of your personal information (we do not sell personal information)</li>
+            <li>Non-discrimination for exercising your privacy rights</li>
+          </ul>
+        `;
+      }
+      
+      const html = `
+        <h2>Privacy Policy</h2>
+        <p class="effective-date">Effective Date: ${today}</p>
+        
+        <p>${siteName} ("we", "us", or "our") operates ${siteUrl}. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.</p>
+        
+        <h3>Information We Collect</h3>
+        <p>We may collect the following types of information:</p>
+        <ul>
+          ${collectedData.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+        
+        <h3>How We Use Your Information</h3>
+        <p>We use the information we collect to:</p>
+        <ul>
+          <li>Provide, operate, and maintain our website</li>
+          <li>Improve, personalize, and expand our website</li>
+          <li>Understand and analyze how you use our website</li>
+          <li>Communicate with you, including for customer service and updates</li>
+          ${collectPayment ? '<li>Process transactions and send related information</li>' : ''}
+          ${useMailchimp ? '<li>Send you marketing and promotional communications (with your consent)</li>' : ''}
+        </ul>
+        
+        ${thirdParties.length > 0 ? `
+          <h3>Third-Party Services</h3>
+          <p>We may share your information with third-party service providers to help us operate our business:</p>
+          <ul>
+            ${thirdParties.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+          <p>These third parties have access to your personal information only to perform specific tasks on our behalf and are obligated to protect your information.</p>
+        ` : ''}
+        
+        ${collectAnalytics ? `
+          <h3>Cookies and Tracking</h3>
+          <p>We use cookies and similar tracking technologies to track activity on our website. Cookies are files with a small amount of data which may include an anonymous unique identifier.</p>
+          <p>You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, some portions of our website may not function properly.</p>
+        ` : ''}
+        
+        ${gdprSection}
+        ${ccpaSection}
+        
+        <h3>Data Security</h3>
+        <p>We implement appropriate technical and organizational security measures to protect your personal information. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+        
+        <h3>Data Retention</h3>
+        <p>We will retain your personal information only for as long as necessary to fulfill the purposes outlined in this Privacy Policy, unless a longer retention period is required by law.</p>
+        
+        <h3>Children's Privacy</h3>
+        <p>Our website is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.</p>
+        
+        <h3>Changes to This Policy</h3>
+        <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Effective Date" at the top.</p>
+        
+        <h3>Contact Us</h3>
+        <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+        <p><strong>${siteName}</strong><br>
+        Email: ${contactEmail}<br>
+        Website: ${siteUrl}</p>
+      `;
+      
+      document.getElementById('preview').innerHTML = html;
+    }
+    
+    function copyToClipboard() {
+      const text = document.getElementById('preview').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Privacy policy copied to clipboard!');
+      });
+    }
+    
+    function downloadHTML() {
+      const content = document.getElementById('preview').innerHTML;
+      const siteName = getVal('siteName') || 'privacy-policy';
+      
+      const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - ${siteName}</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #333; }
+    h2 { margin-bottom: 10px; }
+    h3 { margin-top: 30px; margin-bottom: 15px; }
+    ul { padding-left: 25px; }
+    li { margin-bottom: 8px; }
+    .effective-date { color: #666; margin-bottom: 30px; }
+  </style>
+</head>
+<body>
+${content}
+</body>
+</html>`;
+      
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'privacy-policy.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    
+    // Initialize
+    generate();
+  </script>
+</body>
+</html>
